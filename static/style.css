@@ -1,0 +1,146 @@
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#000000,#001f3f,#000814);
+    color: white;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    width: 100%;
+    background: rgba(0, 10, 40, 0.95);
+    padding: 20px 0;
+}
+
+.nav-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 20px;
+    color: #00ffcc;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #00b4ff;
+}
+
+.nav-links li a:hover {
+    color: #00ffff;
+}
+
+/* ================= GLOW BAR ================= */
+
+.glow-bar {
+    height: 4px;
+    background: linear-gradient(90deg,#00b4ff,#00ffff,#00b4ff);
+}
+
+/* ================= MAIN CENTER FIX ================= */
+
+.center-wrapper {
+    width: 100%;
+    min-height: 80vh;
+
+    display: flex;
+    justify-content: center;   /* horizontal center */
+    align-items: center;       /* vertical center */
+
+    padding: 60px 20px;
+}
+
+.center-wrapper > * {
+    width: 100%;
+    max-width: 1100px;
+}
+
+/* ================= HEADER ================= */
+
+.ai-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* ================= CARD ================= */
+
+.form-card,
+.card,
+.chart-card {
+    background: rgba(0, 40, 85, 0.6);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,180,255,0.4);
+}
+
+/* ================= GRID ================= */
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 20px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: #001f3f;
+    color: white;
+}
+
+/* ================= BUTTON ================= */
+
+button {
+    margin-top: 25px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#00b4ff,#00ffcc);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #000814;
+}

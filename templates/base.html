@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>EARLY PARKINSON'S DETECTION</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            🧠 <span>EARLY PARKINSON'S DETECTION</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/dashboard">Live Dashboard</a></li>
+            <li><a href="/analytics">AI Analytics</a></li>
+            <li><a href="/predict">ML Prediction</a></li>
+            <li><a href="/audio">Voice AI</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="glow-bar"></div>
+
+<div class="center-wrapper">
+    {% block content %}{% endblock %}
+</div>
+
+<footer class="footer">
+    © 2026 Early Parkinson Detection
+</footer>
+
+</body>
+</html>

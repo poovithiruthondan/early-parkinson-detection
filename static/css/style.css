@@ -1,0 +1,195 @@
+/* ================= RESET ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#000000,#001f3f,#000814);
+    color: white;
+}
+
+/* ================= PAGE LAYOUT ================= */
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.page-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;   /* THIS FIXES CENTER */
+    padding: 60px 20px;
+}
+
+.content-container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    width: 100%;
+    background: rgba(0, 10, 40, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0,180,255,0.4);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #00ffcc;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: #00b4ff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: #00ffff;
+    text-shadow: 0 0 10px #00ffff;
+}
+
+/* ================= GLOW BAR ================= */
+
+.glow-bar {
+    height: 4px;
+    background: linear-gradient(90deg,#00b4ff,#00ffff,#00b4ff);
+}
+
+/* ================= HEADER ================= */
+
+.ai-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.ai-header h1 {
+    font-size: 36px;
+    background: linear-gradient(to right,#00b4ff,#00ffcc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ai-header p {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* ================= CARD ================= */
+
+.form-card,
+.card,
+.chart-card {
+    background: rgba(0, 40, 85, 0.6);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(0,180,255,0.5);
+    width: 100%;
+}
+
+/* ================= GRID ================= */
+
+.input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+}
+
+.input-box {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-box label {
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+input {
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+    background: #001f3f;
+    color: white;
+}
+
+input:focus {
+    outline: none;
+    box-shadow: 0 0 10px #00b4ff;
+}
+
+/* ================= BUTTON ================= */
+
+button,
+.predict-btn,
+.analyze-btn {
+    margin-top: 30px;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg,#00b4ff,#00ffcc);
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00ffff;
+}
+
+/* ================= RESULT ================= */
+
+.result-box {
+    margin-top: 35px;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0,255,204,0.1);
+    text-align: center;
+}
+
+.result-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #00ffcc;
+}
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    background: #000814;
+    color: #888;
+}

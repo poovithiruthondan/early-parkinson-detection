@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="predict-wrapper">
+
+    <div class="predict-container">
+
+        <div class="ai-header">
+            <h1>🧠 Parkinson’s Risk Prediction</h1>
+            <p>AI-Based Early Detection System</p>
+        </div>
+
+        <div class="form-card">
+
+            <form method="POST" action="/predict">
+
+                <div class="input-grid">
+
+                    <div class="input-box">
+                        <label>Temperature</label>
+                        <input type="number" step="any" name="temperature" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Humidity</label>
+                        <input type="number" step="any" name="humidity" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>Pulse</label>
+                        <input type="number" step="any" name="pulse" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>GSR</label>
+                        <input type="number" step="any" name="gsr" required>
+                    </div>
+
+                    <div class="input-box">
+                        <label>EMG</label>
+                        <input type="number" step="any" name="emg" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="predict-btn">
+                    🚀 Predict Now
+                </button>
+
+            </form>
+
+            {% if prediction %}
+            <div class="result-box">
+                <h2>AI Result</h2>
+                <div class="result-value">{{ prediction }}</div>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

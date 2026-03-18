@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="page-title">Live Health Monitoring Dashboard</h1>
+
+<div class="chart-grid">
+
+    <div class="chart-card">
+        <h3>🌡 Temperature</h3>
+        <canvas id="chart1"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>💧 Humidity</h3>
+        <canvas id="chart2"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>❤️ Pulse Rate</h3>
+        <canvas id="chart3"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>🚨 Fall Detection</h3>
+        <canvas id="chart4"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>⚡ GSR Value</h3>
+        <canvas id="chart5"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>💪 EMG Value</h3>
+        <canvas id="chart6"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h3>🆘 SOS Indication</h3>
+        <canvas id="chart7"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var feeds = {{ feeds | tojson }};
+var labels = feeds.map((item,i)=>i+1);
+
+function createChart(canvasId, field, labelName){
+
+    let values = feeds.map(item => parseFloat(item[field]) || 0);
+
+    new Chart(document.getElementById(canvasId),{
+        type:'line',
+        data:{
+            labels:labels,
+            datasets:[{
+                label:labelName,
+                data:values,
+                borderColor:'#00b4ff',
+                backgroundColor:'rgba(0,180,255,0.2)',
+                fill:true,
+                tension:0.4
+            }]
+        },
+        options:{
+            responsive:true,
+            plugins:{
+                legend:{ labels:{ color:'#ffffff'} }
+            },
+            scales:{
+                x:{ ticks:{ color:'#ffffff'} },
+                y:{ ticks:{ color:'#ffffff'} }
+            }
+        }
+    });
+}
+
+createChart("chart1","field1","Temperature");
+createChart("chart2","field2","Humidity");
+createChart("chart3","field3","Pulse Rate");
+createChart("chart4","field4","Fall Detection");
+createChart("chart5","field5","GSR Value");
+createChart("chart6","field6","EMG Value");
+createChart("chart7","field7","SOS Indication");
+
+</script>
+
+{% endblock %}

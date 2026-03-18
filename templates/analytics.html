@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="ai-header">
+    <h1>🧠 AI Future Pulse Prediction</h1>
+    <p>Machine Learning Based Trend Forecasting</p>
+</div>
+
+<div class="ai-card">
+    <canvas id="futureChart"></canvas>
+
+    <div class="prediction-box">
+        <h2>Predicted Next Pulse</h2>
+        <div class="future-value">{{ future }}</div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+var pulseData = {{ pulse | tojson }};
+var futureValue = {{ future }};
+
+// Create separate arrays
+var realLabels = pulseData.map((item,i)=>i+1);
+var predictedLabels = [...realLabels, realLabels.length + 1];
+
+var combinedData = [...pulseData, futureValue];
+
+new Chart(document.getElementById('futureChart'),{
+type:'line',
+data:{
+labels:predictedLabels,
+datasets:[
+{
+label:'Real Pulse Data',
+data:pulseData,
+borderColor:'#00b4ff',
+backgroundColor:'rgba(0,180,255,0.2)',
+fill:true,
+tension:0.4
+},
+{
+label:'Predicted Pulse',
+data:[...Array(pulseData.length).fill(null), futureValue],
+borderColor:'#00ffcc',
+backgroundColor:'#00ffcc',
+pointRadius:8,
+type:'line'
+}
+]
+},
+options:{
+responsive:true,
+plugins:{
+legend:{ labels:{ color:'#ffffff'} }
+},
+scales:{
+x:{ ticks:{ color:'#ffffff'} },
+y:{ ticks:{ color:'#ffffff'} }
+}
+}
+});
+</script>
+
+{% endblock %}
